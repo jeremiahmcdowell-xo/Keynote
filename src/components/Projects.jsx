@@ -5,6 +5,24 @@ import styles from './Projects.module.css'
 
 const GITHUB_USER = 'KpnWorld'
 
+const websites = [
+  {
+    name: 'LunchVoice',
+    url: 'https://lunchvoice.com/',
+    description: 'Create surveys, share them with your community, and see what people think.',
+  },
+  {
+    name: 'AfterCard',
+    url: 'https://aftercard.kpnsolute.com/',
+    description: 'Design typography-driven cards, avatars, and banners, and explore designs from other creators.',
+  },
+  {
+    name: 'ePaperclip',
+    url: 'https://papercliped.co/epaperclip',
+    description: 'A self-hosted control center for Proxmox machines, storage, and AI workers.',
+  },
+]
+
 const langColor = {
   Python: '#3572A5',
   JavaScript: '#f1e05a',
@@ -176,6 +194,24 @@ export default function Projects() {
             ))}
           </motion.div>
         )}
+
+        <section aria-labelledby="project-websites" style={{ marginBlock: '40px' }}>
+          <h3 id="project-websites" className={styles.title} style={{ fontSize: '24px' }}>Websites</h3>
+          <p className={styles.subtitle} style={{ marginBottom: '16px' }}>
+            Visit the products I'm building.
+          </p>
+          <div className={styles.grid}>
+            {websites.map(site => (
+              <a key={site.name} href={site.url} target="_blank" rel="noopener noreferrer" className={styles.card}>
+                <div className={styles.cardTop}>
+                  <h4 className={styles.repoName}>{site.name}</h4>
+                  <FaExternalLinkAlt className={styles.repoIcon} size={12} aria-hidden="true" />
+                </div>
+                <p className={styles.subtitle}>{site.description}</p>
+              </a>
+            ))}
+          </div>
+        </section>
 
         {/* Contribution graph */}
         <motion.div

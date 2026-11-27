@@ -7,7 +7,7 @@ const certs = [
   {
     name: 'Certified',
     issuer: 'Click to view certificate',
-    date: '2025',
+    date: '2026',
     status: 'earned',
     image: `${import.meta.env.BASE_URL}images/cert.png`,
     url: null,
