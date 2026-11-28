@@ -51,6 +51,7 @@ function Goal({ goal }) {
   const hasGoal = goal.goalCents !== null
   const hasTotal = goal.raisedCents !== null
   const pct = hasGoal && hasTotal ? Math.min(100, (goal.raisedCents / goal.goalCents) * 100) : 0
+  const reached = hasGoal && hasTotal && pct >= 100;
   const updated = /^\d{4}-\d{2}-\d{2}$/.test(goal.updated || '') ? goal.updated : null
   return (
     <article className={styles.goal} aria-labelledby="goal-title">
@@ -64,14 +65,14 @@ function Goal({ goal }) {
         <strong>{hasTotal ? amount(goal.raisedCents) + ' raised' : goal.fundrazrReviewPending ? 'Awaiting review' : 'First tally pending'}</strong>
         <span>{hasGoal ? amount(goal.goalCents) + ' goal' : 'Goal amount coming soon'}</span>
       </div>
-      <div className={styles.track} role={hasGoal && hasTotal ? 'progressbar' : undefined}
+      <div className={styles.track} data-reached={reached ? "true" : undefined} role={hasGoal && hasTotal ? 'progressbar' : undefined}
         aria-hidden={hasGoal && hasTotal ? undefined : true}
         aria-label="Campaign progress" aria-valuenow={hasGoal && hasTotal ? Math.floor(pct) : undefined}
         aria-valuetext={hasGoal && hasTotal ? amount(goal.raisedCents) + ' of ' + amount(goal.goalCents) : undefined}>
         <span className={styles.fill} style={{ width: pct + '%' }} />
         {[20, 50].map(marker => <i key={marker} style={{ left: marker + '%' }} aria-hidden="true" />)}
       </div>
-      <p className={styles.progressNote}>{pct >= 100 ? 'Goal reached! Thank you for getting us here. ' : ''}{goal.fundrazrReviewPending ? 'Fundraising progress will appear after the campaign opens.' : 'I update the total after checking contributions.'}{updated && <> Last updated <time dateTime={updated}>{updated}</time>.</>}</p>
+      <p className={styles.progressNote}>{reached ? 'Goal reached! Thank you for getting us here. ' : ''}{goal.fundrazrReviewPending ? 'Fundraising progress will appear after the campaign opens.' : 'I update the total after checking contributions.'}{updated && <> Last updated <time dateTime={updated}>{updated}</time>.</>}</p>
     </article>
   )
 }

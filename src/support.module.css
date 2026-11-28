@@ -13,9 +13,16 @@
 .spark { display: grid; place-items: center; width: 35px; height: 35px; border-radius: 12px; color: var(--tag-text); background: var(--accent-soft); transform: rotate(9deg); }
 .tally { margin: 20px 0 8px; flex-wrap: wrap; align-items: baseline; }
 .tally span, .goal .progressNote { color: var(--text-secondary); font-size: .8rem; }
-.track { height: 13px; border-radius: 999px; position: relative; overflow: hidden; background: var(--accent-soft); }
-.fill { height: 100%; display: block; border-radius: inherit; background: linear-gradient(90deg, var(--accent), var(--accent-2)); transition: width .8s cubic-bezier(.2,.8,.2,1); animation: grow .9s cubic-bezier(.2,.8,.2,1) both; transform-origin: left; }
+.track { height: 13px; border-radius: 999px; position: relative; overflow: hidden; background: var(--glass-bg-hover); box-shadow: inset 0 0 0 1px var(--glass-border); }
+.fill { height: 100%; display: block; border-radius: inherit; position: relative; overflow: hidden; background: linear-gradient(90deg, #2365e8, #42a4ff); transition: width .8s cubic-bezier(.2,.8,.2,1); animation: grow .8s cubic-bezier(.2,.8,.2,1) both; transform-origin: left; }
 @keyframes grow { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+.fill::before, .fill::after { content: ''; position: absolute; inset: 0; pointer-events: none; }
+.fill::before { background: linear-gradient(90deg, #c78112, #f7bc40 60%, #ffdc7b); opacity: 0; transition: opacity .24s ease; }
+.fill::after { opacity: 0; background: linear-gradient(105deg, transparent 35%, #fff8 50%, transparent 65%); }
+.track[data-reached="true"] .fill::before { opacity: 1; transition-delay: .8s; animation: gold-in .24s .8s ease both; }
+.track[data-reached="true"] .fill::after { animation: goal-sweep .64s .88s ease-out both; }
+@keyframes gold-in { from { opacity: 0; } to { opacity: 1; } }
+@keyframes goal-sweep { 0% { transform: translateX(-90%); opacity: 0; } 18% { opacity: .65; } 75% { opacity: .5; } 100% { transform: translateX(90%); opacity: 0; } }
 .track i { position: absolute; top: 0; height: 100%; width: 2px; background: var(--glass-bg-hover); }
 .progressNote { margin-top: 9px; }
 .pay h2 { display: flex; gap: 8px; align-items: center; margin-bottom: 14px; }
@@ -43,4 +50,4 @@
 .main :is(a,button):focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
 @media (max-width: 800px) { .campaign { grid-template-columns: 1fr; } }
 @media (max-width: 620px) { .grid { grid-template-columns: 1fr; } }
-@media (prefers-reduced-motion: reduce) { .fill { animation: none; transition: none; } :global(html) { scroll-behavior: auto; } }
+@media (prefers-reduced-motion: reduce) { .fill, .fill::before, .fill::after { animation: none !important; transition: none !important; } :global(html) { scroll-behavior: auto; } }
