@@ -39,6 +39,12 @@ async function readBody(req) {
 }
 
 export class KeynoteState extends DurableObject {
+  async approveBrowser() {
+    const token = randomBytes(32).toString('hex')
+    await this.ctx.storage.put('approvedDevice', { hash: tokenHash(token), expiry: Date.now() + deviceTtl * 1000 })
+    return token
+  }
+
   async fetch(req) {
     const storage = this.ctx.storage
     const url = new URL(req.url)
@@ -51,11 +57,6 @@ export class KeynoteState extends DurableObject {
       return { copy, revision: revision(copy) }
     }
     if (route === 'public-copy' && m === 'GET') return json({ copy: (await snapshot()).copy }, 200, { 'Access-Control-Allow-Origin': publicOrigin, 'Cache-Control': 'public, max-age=60' })
-    if (url.pathname === approvePath && m === 'POST' && origin === url.origin) {
-      const token = randomBytes(32).toString('hex')
-      await storage.put('approvedDevice', { hash: tokenHash(token), expiry: now + deviceTtl * 1000 })
-      return new Response(null, { status: 303, headers: { Location: base + '/edit', 'Cache-Control': 'no-store', 'Set-Cookie': deviceCookie + '=' + token + '; Path=/; Max-Age=' + deviceTtl + '; HttpOnly; Secure; SameSite=Strict' } })
-    }
     const device = tokenHash(readToken(req, deviceCookie))
     const approved = entry => device && entry?.hash === device && entry.expiry > Date.now()
     if (!approved(await storage.get('approvedDevice'))) return json({ error: 'Approve this browser to use your PIN.', approvalRequired: true }, 403)
@@ -129,7 +130,10 @@ export default {
       if (p === approvePath) {
         const identity = await ctx?.access?.getIdentity()
         if (identity?.email?.toLowerCase() !== owner) return json({ error: 'Owner verification required to approve a browser.' }, 403)
-        if (request.method === 'POST' && request.headers.get('Origin') === u.origin) return state().fetch(new Request(u, { method: 'POST', headers: { Origin: u.origin } }))
+        if (request.method === 'POST' && request.headers.get('Origin') === u.origin) {
+          const token = await state().approveBrowser()
+          return new Response(null, { status: 303, headers: { Location: base + '/edit', 'Cache-Control': 'no-store', 'Set-Cookie': deviceCookie + '=' + token + '; Path=/; Max-Age=' + deviceTtl + '; HttpOnly; Secure; SameSite=Strict' } })
+        }
         if (request.method !== 'GET') return json({ error: 'Open approval on this site.' }, 403)
         return new Response("<!doctype html><html lang=\"en\"><meta charset=\"utf-8\"><meta name=\"viewport\" content=\"width=device-width,initial-scale=1\"><title>Approve browser · Keynote</title><style>body{margin:0;min-height:100svh;display:grid;place-items:center;background:#11101c;color:#f4f0ff;font:16px system-ui}main{max-width:28rem;margin:16px;padding:24px;border:1px solid #493f67;border-radius:16px;background:#1b1828}h1{font-size:23px}p{line-height:1.6;color:#d3cde1}button{min-height:44px;padding:0 18px;border:0;border-radius:8px;background:#6b56da;color:#fff;font:600 15px system-ui;cursor:pointer}button:focus-visible{outline:2px solid #c5b8ff;outline-offset:3px}</style><main><h1>Approve this browser</h1><p>Approve only a browser you control. It can use your four-digit PIN for 90 days. Approving a new browser replaces the previous one.</p><form method=\"post\"><button>Approve this browser</button></form></main></html>", { headers: { 'Content-Type': 'text/html; charset=utf-8', 'Cache-Control': 'no-store', 'X-Robots-Tag': 'noindex', 'X-Frame-Options': 'DENY', 'Content-Security-Policy': "default-src 'none'; style-src 'unsafe-inline'; form-action 'self'; frame-ancestors 'none'; base-uri 'none'" } })
       }
