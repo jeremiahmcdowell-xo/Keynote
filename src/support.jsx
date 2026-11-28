@@ -9,6 +9,7 @@ import initialGoal from '../public/support/goal.json'
 import './index.css'
 import styles from './support.module.css'
 
+const fundrazr = 'https://fundrazr.com/02pN72'
 const cashApp = 'https://cash.app/$ogkpnworld'
 const base = import.meta.env.BASE_URL
 const canonical = 'https://jeremiahmcdowell-xo.github.io/Keynote/support/'
@@ -60,7 +61,7 @@ function Goal({ goal }) {
       <h2 id="goal-title">{goal.title}</h2>
       <p>{goal.purpose}</p>
       <div className={styles.tally} aria-live="polite">
-        <strong>{hasTotal ? amount(goal.raisedCents) + ' raised' : 'First tally pending'}</strong>
+        <strong>{hasTotal ? amount(goal.raisedCents) + ' raised' : goal.fundrazrReviewPending ? 'Awaiting review' : 'First tally pending'}</strong>
         <span>{hasGoal ? amount(goal.goalCents) + ' goal' : 'Goal amount coming soon'}</span>
       </div>
       <div className={styles.track} role={hasGoal && hasTotal ? 'progressbar' : undefined}
@@ -70,7 +71,7 @@ function Goal({ goal }) {
         <span className={styles.fill} style={{ width: pct + '%' }} />
         {[20, 50].map(marker => <i key={marker} style={{ left: marker + '%' }} aria-hidden="true" />)}
       </div>
-      <p className={styles.progressNote}>{pct >= 100 ? 'Goal reached! Thank you for getting us here. ' : ''}I update the total after checking contributions.{updated && <> Last updated <time dateTime={updated}>{updated}</time>.</>}</p>
+      <p className={styles.progressNote}>{pct >= 100 ? 'Goal reached! Thank you for getting us here. ' : ''}{goal.fundrazrReviewPending ? 'Fundraising progress will appear after the campaign opens.' : 'I update the total after checking contributions.'}{updated && <> Last updated <time dateTime={updated}>{updated}</time>.</>}</p>
     </article>
   )
 }
@@ -110,7 +111,10 @@ function Support() {
                 <a href={cashApp} className={styles.cta}>Open Cash App <FaArrowRight aria-hidden="true" size={12} /></a>
                 <button type="button" className={styles.quiet} onClick={() => copy('$ogkpnworld', 'Cash App name copied.')}><FaRegCopy aria-hidden="true" /> $ogkpnworld</button>
               </div>
-            </div> : <p>Payment options aren’t open yet. You can still help by sharing the launch or trying LunchVoice.</p>}
+            </div> : goal.fundrazrReviewPending ? <div>
+              <p>FundRazr is reviewing the campaign. Contributions are not open yet, but you can read the story or share this page.</p>
+              <a href={fundrazr} className={styles.cta}>View the FundRazr campaign <FaArrowRight aria-hidden="true" size={12} /></a>
+            </div> : <p>Payment options are not open yet. You can still help by sharing the launch or trying LunchVoice.</p>}
           </article>
         </section>
         <section className={styles.projects} aria-labelledby="projects-title">
