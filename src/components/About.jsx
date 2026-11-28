@@ -5,9 +5,9 @@ import styles from './About.module.css'
 
 const traits = [
   { icon: <FaCode size={15} />, label: 'Developer', desc: 'Full-stack with React, Node.js and TypeScript' },
-  { icon: <FaPalette size={15} />, label: 'Designer', desc: 'Obsessed with interfaces that feel right' },
-  { icon: <FaRocket size={15} />, label: 'Builder', desc: 'Ship fast, iterate, learn from real users' },
-  { icon: <FaHeart size={15} />, label: 'Open Source', desc: 'Code should benefit everyone, not just companies' },
+  { icon: <FaPalette size={15} />, label: 'Designer', desc: 'Make the next step feel obvious' },
+  { icon: <FaRocket size={15} />, label: 'Builder', desc: 'Build, listen, and make it better' },
+  { icon: <FaHeart size={15} />, label: 'Open when it helps', desc: 'Share what others can learn from or build on' },
 ]
 
 export default function About() {
@@ -32,10 +32,10 @@ export default function About() {
             viewport={{ once: true, margin: '-60px' }}
             transition={{ duration: 0.6, ease: [0.16, 1, 0.3, 1] }}
           >
-            <h2 className={styles.title}><Copy field="about.title" label="About headline">{"16 years old.\nBuilding anyway."}</Copy></h2>
-            <p className={styles.body}><Copy field="about.paragraph1" label="About paragraph 1">{"I'm a high school student who taught himself to code because I couldn't stop thinking about how software gets made. What started with YouTube tutorials turned into late nights building things that actually work."}</Copy></p>
-            <p className={styles.body}><Copy field="about.paragraph2" label="About paragraph 2">{"I don't have a CS degree or years of experience — what I have is a genuine drive to understand how things work and a bias toward shipping over talking about shipping."}</Copy></p>
-            <p className={styles.body}><Copy field="about.paragraph3" label="About paragraph 3">{"Right now I'm focused on open-source projects, learning in public, and finding people who care about building good software as much as I do."}</Copy></p>
+            <h2 className={styles.title}><Copy field="about.title" label="About headline">{"I start with a real problem."}</Copy></h2>
+            <p className={styles.body}><Copy field="about.paragraph1" label="About paragraph 1">{"I taught myself to code because I wanted to understand how software gets made. Once I could build things, I started noticing how often the people around me worked around tools that weren’t made for them."}</Copy></p>
+            <p className={styles.body}><Copy field="about.paragraph2" label="About paragraph 2">{"Some of my first ideas came from problems my dad ran into. That’s still how I like to work: ask what’s getting in the way, build something people can try, and improve it once I see how they use it."}</Copy></p>
+            <p className={styles.body}><Copy field="about.paragraph3" label="About paragraph 3">{"KpnSolute is the name for the collection of products I’m building. This site is about me, why I build, and what I’m learning as I go."}</Copy></p>
 
             <div className={styles.quick}>
               <div className={styles.quickItem}>

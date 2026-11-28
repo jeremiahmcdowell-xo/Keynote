@@ -20,7 +20,7 @@ export default function Home() {
             variants={{ hidden: { opacity: 0, y: 16 }, show: { opacity: 1, y: 0, transition: { duration: 0.55, ease: [0.16, 1, 0.3, 1] } } }}
           >
             <span className={styles.pulse} />
-            Open to collaboration
+            Developer & designer
           </motion.div>
 
           <motion.h1
@@ -28,14 +28,14 @@ export default function Home() {
             variants={{ hidden: { opacity: 0, y: 20 }, show: { opacity: 1, y: 0, transition: { duration: 0.6, ease: [0.16, 1, 0.3, 1] } } }}
           >
             <Copy field="home.intro" label="first headline line">{"I'm Jeremiah."}</Copy><br />
-            <span className={styles.accent}><Copy field="home.accent" label="accent headline line">{"I build things"}</Copy></span><br />
-            <Copy field="home.titleEnd" label="last headline line">{"for the web."}</Copy>
+            <span className={styles.accent}><Copy field="home.accent" label="accent headline line">{"I build tools"}</Copy></span><br />
+            <Copy field="home.titleEnd" label="last headline line">{"for real problems."}</Copy>
           </motion.h1>
 
           <motion.p
             className={styles.sub}
             variants={{ hidden: { opacity: 0, y: 16 }, show: { opacity: 1, y: 0, transition: { duration: 0.6, ease: [0.16, 1, 0.3, 1] } } }}
-          ><Copy field="home.summary" label="Home introduction">{"16-year-old developer and open-source contributor. I care about building software that's actually useful — not just impressive on a resume."}</Copy></motion.p>
+          ><Copy field="home.summary" label="Home introduction">{"Keeping People Navigated is why I build. I’m Jeremiah McDowell, a self-taught developer and designer. I turn problems I see around me into tools people can actually use."}</Copy></motion.p>
 
           <motion.div
             className={styles.actions}
@@ -71,15 +71,15 @@ export default function Home() {
   age: 16,
   school: "High School",
   role: "Developer",
-  focus: "Open Source",
+  focus: "Practical tools",
   
   skills: [
     "React", "Node.js",
     "TypeScript", "Design"
   ],
   
-  mission: "Build software
-    for the greater good.",
+  mission: "Keeping People
+    Navigated",
     
   available: true,
 }`}</pre>

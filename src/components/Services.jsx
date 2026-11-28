@@ -15,7 +15,7 @@ export default function Services() {
       <div className="section-inner">
         <p className={styles.kicker}>Services</p>
         <h2 id="services-title" className={styles.title}>How I can help</h2>
-        <p className={styles.intro}>Pick a service, tell me a little about your project, and I’ll follow up about scope, timing, and a quote.</p>
+        <p className={styles.intro}>Tell me what you’re trying to make easier. I’ll follow up about what I can build, how long it could take, and what it would cost.</p>
         <ul className={styles.grid}>
           {services.map(([title, description]) => (
             <li key={title} className={styles.card}>

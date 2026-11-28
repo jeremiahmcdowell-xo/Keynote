@@ -7,9 +7,9 @@ const links = [
   { label: 'Home', id: 'home' },
   { label: 'About', id: 'about' },
   { label: 'Vision', id: 'vision' },
-  { label: 'Certifications', id: 'certifications' },
-  { label: 'Projects', id: 'projects' },
+  { label: 'Recent work', id: 'projects' },
   { label: 'Services', id: 'services' },
+  { label: 'Learning', id: 'certifications' },
   { label: 'Contact', id: 'contact' },
   { label: 'Support', id: 'support', page: true },
 ]

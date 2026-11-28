@@ -22,12 +22,12 @@ export default function App() {
         <Home />
         <About />
         <Vision />
-        <Certifications />
         <Projects />
         <Services />
+        <Certifications />
         <Contact />
       </main>
-      <Footer />
+      <Footer verifiedLinksOnly />
     </Editor>
   )
 }

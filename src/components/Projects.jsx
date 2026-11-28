@@ -154,9 +154,9 @@ export default function Projects() {
             viewport={{ once: true, margin: '-60px' }}
             transition={{ duration: 0.6, ease: [0.16, 1, 0.3, 1] }}
           >
-            <h2 className={styles.title}>Things I'm Building</h2>
+            <h2 className={styles.title}>Recent work</h2>
             <p className={styles.subtitle}>
-              Live from GitHub — public repos, updated in real time.
+              Code I share in public. Below the repos are a few products you can try.
             </p>
           </motion.div>
 
@@ -198,7 +198,7 @@ export default function Projects() {
         <section aria-labelledby="project-websites" style={{ marginBlock: '40px' }}>
           <h3 id="project-websites" className={styles.title} style={{ fontSize: '24px' }}>Websites</h3>
           <p className={styles.subtitle} style={{ marginBottom: '16px' }}>
-            Visit the products I'm building.
+            A few examples of how I turn an everyday problem into something people can use.
           </p>
           <div className={styles.grid}>
             {websites.map(site => (

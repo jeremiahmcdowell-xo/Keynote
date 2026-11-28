@@ -23,7 +23,7 @@ const projects = [
 ]
 
 function validGoal(data) {
-  return data && typeof data.title === 'string' && data.title.trim() && typeof data.purpose === 'string' &&
+  return data && typeof data.fundrazrAligned === 'boolean' && typeof data.title === 'string' && data.title.trim() && typeof data.purpose === 'string' &&
     typeof data.cashAppEnabled === 'boolean' &&
     (data.goalCents === null || (Number.isSafeInteger(data.goalCents) && data.goalCents > 0)) &&
     (data.raisedCents === null || (Number.isSafeInteger(data.raisedCents) && data.raisedCents >= 0))
@@ -57,7 +57,7 @@ function Goal({ goal }) {
   return (
     <article className={styles.goal} aria-labelledby="goal-title">
       <div className={styles.goalTop}>
-        <p className={styles.eyebrow}>First campaign</p>
+        <p className={styles.eyebrow}>Keeping People Navigated</p>
         <span className={styles.spark} aria-hidden="true"><FaStar /></span>
       </div>
       <h2 id="goal-title">{goal.title}</h2>
@@ -73,7 +73,7 @@ function Goal({ goal }) {
         <span className={styles.fill} style={{ width: pct + '%' }} />
         {[20, 50].map(marker => <i key={marker} style={{ left: marker + '%' }} aria-hidden="true" />)}
       </div>
-      <p className={styles.progressNote}>{reached ? 'Goal reached! Thank you for getting us here. ' : ''}{goal.fundrazrReviewPending ? 'Progress will be updated here after the campaign opens.' : 'I update the total after checking contributions.'}{updated && <> Last updated <time dateTime={updated}>{updated}</time>.</>}</p>
+      <p className={styles.progressNote}>{reached ? 'Goal reached! Thank you for getting us here. ' : ''}{!goal.fundrazrAligned || goal.fundrazrReviewPending ? 'I’ll post a progress total once the fundraiser is ready.' : 'I update the total after checking contributions.'}{updated && <> Last updated <time dateTime={updated}>{updated}</time>.</>}</p>
     </article>
   )
 }
@@ -82,7 +82,7 @@ function Support() {
   const { theme, toggleTheme } = useTheme()
   const [notice, setNotice] = useState('')
   const goal = useGoal()
-  const canContribute = goal.fundrazrOpen === true && goal.fundrazrReviewPending === false
+  const canContribute = goal.fundrazrAligned === true && goal.fundrazrOpen === true && goal.fundrazrReviewPending === false
 
   async function copy(text, success) {
     try { await navigator.clipboard.writeText(text); setNotice(success) }
@@ -100,20 +100,20 @@ function Support() {
       <main className={styles.main}>
         <section className={styles.intro} aria-labelledby="support-title">
           <p className={styles.eyebrow}>Independent projects · Jeremiah McDowell</p>
-          <h1 id="support-title">Support my work<span>.</span></h1>
-          <p>I build tools for people who want to hear from their communities, make something of their own, or run their own software. If you’d like to help me keep building, this is the place.</p>
+          <h1 id="support-title">Help support my work<span>.</span></h1>
+          <p>I build tools to help people solve real problems. If my work has helped you, or you want to see what I build next, you can chip in or share it with someone.</p>
         </section>
         <section className={styles.campaign} aria-label="Campaign and ways to support">
           <Goal goal={goal} />
           <article className={styles.pay} aria-labelledby="pay-title">
             <h2 id="pay-title"><FaHeart aria-hidden="true" /> Chip in</h2>
-            <div>
-              <p>{goal.fundrazrReviewPending ? 'The LunchVoice fundraiser isn’t accepting contributions yet. You can preview the campaign while it’s under review.' : canContribute ? 'Contribute to the LunchVoice launch fund through FundRazr.' : 'Read the campaign story on FundRazr.'}</p>
+            {goal.fundrazrAligned && <div>
+              <p>{goal.fundrazrReviewPending ? 'The fundraiser isn’t accepting contributions yet. You can preview the campaign while it’s under review.' : canContribute ? 'Contribute to my $500 campaign through FundRazr.' : 'Read the campaign story on FundRazr.'}</p>
               <a href={canContribute ? fundrazrCheckout : fundrazr} className={styles.cta}>{canContribute ? 'Contribute on FundRazr' : 'View the FundRazr campaign'} <FaArrowRight aria-hidden="true" size={12} /></a>
-            </div>
+            </div>}
             {goal.cashAppEnabled && <section className={styles.cashOption} aria-labelledby="cash-app-title">
               <h3 id="cash-app-title">Personal gifts via Cash App</h3>
-              <p className={styles.cashNote}>Gifts go directly to me and do not count toward the LunchVoice fundraiser.</p>
+              <p className={styles.cashNote}>Gifts go directly to me and are separate from the FundRazr total.</p>
               <div className={styles.payment}>
                 <a href={cashApp} className={styles.qr} aria-label="Open Cash App for $ogkpnworld"><img src={cashQr} width="112" height="112" alt="Cash App QR code" /></a>
                 <div>
