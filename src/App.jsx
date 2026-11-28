@@ -1,3 +1,4 @@
+import { Editor } from './Editor'
 import { useState, useEffect } from 'react'
 import CursorGlow from './components/CursorGlow'
 import Navbar from './components/Navbar'
@@ -25,7 +26,7 @@ export default function App() {
   const toggleTheme = () => setTheme(t => t === 'dark' ? 'light' : 'dark')
 
   return (
-    <>
+    <Editor>
       <CursorGlow />
       <Navbar theme={theme} toggleTheme={toggleTheme} />
       <main style={{ position: 'relative', zIndex: 1 }}>
@@ -38,6 +39,6 @@ export default function App() {
         <Contact />
       </main>
       <Footer />
-    </>
+    </Editor>
   )
 }

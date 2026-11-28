@@ -1,0 +1,17 @@
+{
+  "home.intro": 300,
+  "home.accent": 300,
+  "home.titleEnd": 300,
+  "home.summary": 2500,
+  "about.title": 300,
+  "about.paragraph1": 2500,
+  "about.paragraph2": 2500,
+  "about.paragraph3": 2500,
+  "about.age": 20,
+  "about.status": 60,
+  "about.location": 60,
+  "vision.title": 300,
+  "vision.summary": 2500,
+  "vision.quote": 2500,
+  "vision.signature": 100
+}

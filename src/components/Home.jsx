@@ -1,3 +1,4 @@
+import { Copy } from '../Editor'
 import { motion } from 'framer-motion'
 import { FaArrowRight } from 'react-icons/fa'
 import styles from './Home.module.css'
@@ -26,18 +27,15 @@ export default function Home() {
             className={styles.heading}
             variants={{ hidden: { opacity: 0, y: 20 }, show: { opacity: 1, y: 0, transition: { duration: 0.6, ease: [0.16, 1, 0.3, 1] } } }}
           >
-            I'm Jeremiah.<br />
-            <span className={styles.accent}>I build things</span><br />
-            for the web.
+            <Copy field="home.intro" label="first headline line">{"I'm Jeremiah."}</Copy><br />
+            <span className={styles.accent}><Copy field="home.accent" label="accent headline line">{"I build things"}</Copy></span><br />
+            <Copy field="home.titleEnd" label="last headline line">{"for the web."}</Copy>
           </motion.h1>
 
           <motion.p
             className={styles.sub}
             variants={{ hidden: { opacity: 0, y: 16 }, show: { opacity: 1, y: 0, transition: { duration: 0.6, ease: [0.16, 1, 0.3, 1] } } }}
-          >
-            16-year-old developer and open-source contributor. I care about building
-            software that's actually useful — not just impressive on a resume.
-          </motion.p>
+          ><Copy field="home.summary" label="Home introduction">{"16-year-old developer and open-source contributor. I care about building software that's actually useful — not just impressive on a resume."}</Copy></motion.p>
 
           <motion.div
             className={styles.actions}
