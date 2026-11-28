@@ -108,7 +108,7 @@ function Support() {
           <article className={styles.pay} aria-labelledby="pay-title">
             <h2 id="pay-title"><FaHeart aria-hidden="true" /> Chip in</h2>
             {goal.fundrazrAligned && <div>
-              <p>{goal.fundrazrReviewPending ? 'The fundraiser isn’t accepting contributions yet. You can preview the campaign while it’s under review.' : canContribute ? 'Contribute to my $500 campaign through FundRazr.' : 'Read the campaign story on FundRazr.'}</p>
+              <p>{goal.fundrazrReviewPending ? 'The fundraiser isn’t accepting contributions yet. You can preview the campaign while it’s under review.' : canContribute ? `Contribute to my ${amount(goal.goalCents)} campaign through FundRazr.` : 'Read the campaign story on FundRazr.'}</p>
               <a href={canContribute ? fundrazrCheckout : fundrazr} className={styles.cta}>{canContribute ? 'Contribute on FundRazr' : 'View the FundRazr campaign'} <FaArrowRight aria-hidden="true" size={12} /></a>
             </div>}
             {goal.cashAppEnabled && <section className={styles.cashOption} aria-labelledby="cash-app-title">
