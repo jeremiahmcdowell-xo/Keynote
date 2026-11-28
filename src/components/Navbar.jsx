@@ -9,6 +9,7 @@ const links = [
   { label: 'Vision', id: 'vision' },
   { label: 'Certifications', id: 'certifications' },
   { label: 'Projects', id: 'projects' },
+  { label: 'Services', id: 'services' },
   { label: 'Contact', id: 'contact' },
 ]
 
@@ -92,7 +93,7 @@ export default function Navbar({ theme, toggleTheme }) {
           <button
             className={styles.hamburger}
             onClick={() => setMenuOpen(o => !o)}
-            aria-label="Menu"
+            aria-label="Menu" aria-expanded={menuOpen}
           >
             {menuOpen ? <FaTimes size={15} /> : <FaBars size={15} />}
           </button>

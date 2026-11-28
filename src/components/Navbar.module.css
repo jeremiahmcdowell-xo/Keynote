@@ -145,7 +145,10 @@
   color: var(--accent);
 }
 
-@media (max-width: 760px) {
+@media (max-width: 820px) {
+  .nav { grid-template-columns: minmax(0, 1fr) auto; gap: 8px; }
+  .logo { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .toggleBtn, .hamburger { width: 44px; height: 44px; }
   .center { display: none; }
   .hamburger { display: flex; }
 }

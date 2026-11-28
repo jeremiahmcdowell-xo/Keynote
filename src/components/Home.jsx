@@ -1,5 +1,5 @@
 import { motion } from 'framer-motion'
-import { FaArrowRight, FaGithub } from 'react-icons/fa'
+import { FaArrowRight } from 'react-icons/fa'
 import styles from './Home.module.css'
 
 export default function Home() {
@@ -47,12 +47,10 @@ export default function Home() {
               See my work <FaArrowRight size={12} />
             </button>
             <a
-              href="https://github.com/KpnWorld"
-              target="_blank"
-              rel="noreferrer"
+              href="#services"
               className={styles.btnGhost}
             >
-              <FaGithub size={14} /> GitHub
+              Explore services
             </a>
           </motion.div>
         </motion.div>
