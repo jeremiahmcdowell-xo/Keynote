@@ -2,6 +2,7 @@ import { Copy } from '../Editor'
 import { motion } from 'framer-motion'
 import { FaArrowRight } from 'react-icons/fa'
 import styles from './Home.module.css'
+import portrait from '../assets/jeremiah-portrait.jpg'
 
 export default function Home() {
   const scrollTo = (id) => document.getElementById(id)?.scrollIntoView({ behavior: 'smooth' })
@@ -53,37 +54,21 @@ export default function Home() {
           </motion.div>
         </motion.div>
 
-        <motion.div
-          className={styles.card}
-          initial={{ opacity: 0, y: 30 }}
+        <motion.figure
+          className={styles.portrait}
+          initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.75, delay: 0.3, ease: [0.16, 1, 0.3, 1] }}
+          transition={{ duration: 0.65, delay: 0.15, ease: [0.16, 1, 0.3, 1] }}
         >
-          <div className={styles.cardHeader}>
-            <div className={styles.cardDots}>
-              <span style={{ background: '#ff5f57' }} />
-              <span style={{ background: '#febc2e' }} />
-              <span style={{ background: '#28c840' }} />
-            </div>
-            <span className={styles.cardLabel}>about.js</span>
-          </div>
-          <pre className={styles.code}>{`const jeremiah = {
-  age: 16,
-  school: "High School",
-  role: "Developer",
-  focus: "Practical tools",
-  
-  skills: [
-    "React", "Node.js",
-    "TypeScript", "Design"
-  ],
-  
-  mission: "Keeping People
-    Navigated",
-    
-  available: true,
-}`}</pre>
-        </motion.div>
+          <img
+            src={portrait}
+            alt="Portrait of Jeremiah McDowell"
+            width="1115"
+            height="1411"
+            fetchPriority="high"
+            decoding="async"
+          />
+        </motion.figure>
       </div>
     </section>
   )
