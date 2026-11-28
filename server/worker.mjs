@@ -9,6 +9,7 @@ const base = '/Keynote'
 const cookie = '__Host-keynote-edit'
 const ttl = 1800
 const kdf = promisify(scrypt)
+const owner = 'og.liveworld@gmail.com'
 const publicOrigin = 'https://jeremiahmcdowell-xo.github.io'
 const json = (value, status = 200, headers = {}) => Response.json(value, { status, headers: { 'Cache-Control': 'no-store', 'X-Content-Type-Options': 'nosniff', ...headers } })
 const revision = (copy) => createHash('sha256').update(JSON.stringify(copy)).digest('hex')
@@ -50,15 +51,27 @@ export class KeynoteState extends DurableObject {
     const id = readToken(req)
     const key = /^[0-9a-f]{64}$/.test(id || '') ? sessionKey(id) : null
     const unlocked = key && (await storage.get(key)) > now
-    if (route === 'session' && m === 'GET') return json({ unlocked: Boolean(unlocked) })
+    if (route === 'session' && m === 'GET') return json({ unlocked: Boolean(unlocked), configured: Boolean((await storage.get('pinHash')) || this.env.KEYNOTE_PIN_HASH) })
     if (route === 'session' && m === 'DELETE') {
       if (key) await storage.delete(key)
       return json({ unlocked: false }, 200, { 'Set-Cookie': setCookie('', 0) })
     }
     if (route === 'session' && m === 'POST') {
-      const config = this.env.KEYNOTE_PIN_HASH || ''
+      const config = (await storage.get('pinHash')) || this.env.KEYNOTE_PIN_HASH || ''
+      const { pin, setup } = await readBody(req)
+      if (setup === true) {
+        if (config) return json({ error: 'The PIN is already set. Reload to unlock.' }, 409)
+        if (typeof pin !== 'string' || !/^[0-9]{4}$/.test(pin)) return json({ error: 'Choose exactly four digits.' }, 400)
+        const salt = randomBytes(16)
+        const digest = (await kdf(pin, salt, 64)).toString('hex')
+        const initialized = await storage.transaction(async tx => {
+          if (await tx.get('pinHash')) return false
+          await tx.put('pinHash', salt.toString('hex') + ':' + digest)
+          return true
+        })
+        return initialized ? json({ configured: true }) : json({ error: 'The PIN is already set. Reload to unlock.' }, 409)
+      }
       if (!/^[a-f0-9]{32}:[a-f0-9]{128}$/.test(config)) return json({ error: 'The owner has not configured the editor PIN yet.' }, 503)
-      const { pin } = await readBody(req)
       const allowed = await storage.transaction(async tx => {
         const attempts = ((await tx.get('attempts')) || []).filter(t => t > now - 900000)
         if (attempts.length >= 12) return false
@@ -67,7 +80,7 @@ export class KeynoteState extends DurableObject {
       })
       if (!allowed) return json({ error: 'Too many attempts. Try again later.' }, 429, { 'Retry-After': '900' })
       const [salt, hash] = config.split(':')
-      if (typeof pin !== 'string' || !/^[0-9]{10,32}$/.test(pin) || !timingSafeEqual(await kdf(pin, Buffer.from(salt, 'hex'), 64), Buffer.from(hash, 'hex'))) return json({ error: 'That PIN did not unlock the editor.' }, 401)
+      if (typeof pin !== 'string' || !/^[0-9]{4}$/.test(pin) || !timingSafeEqual(await kdf(pin, Buffer.from(salt, 'hex'), 64), Buffer.from(hash, 'hex'))) return json({ error: 'That PIN did not unlock the editor.' }, 401)
       const newId = randomBytes(32).toString('hex')
       await storage.transaction(async tx => {
         for (const [name, expiry] of await tx.list({ prefix: 'session:' })) if (expiry <= now || name === key) await tx.delete(name)
@@ -93,11 +106,13 @@ export class KeynoteState extends DurableObject {
 }
 
 export default {
-  async fetch(request, env) {
+  async fetch(request, env, ctx) {
     try {
       const u = new URL(request.url)
       const p = u.pathname
       if (p.startsWith(base + '/api/')) {
+        const identity = await ctx?.access?.getIdentity()
+        if (identity?.email?.toLowerCase() !== owner) return json({ error: 'Owner sign-in required.' }, 403)
         return await env.STATE.get(env.STATE.idFromName('keynote-owner-v1')).fetch(request)
       }
       if (!['GET', 'HEAD'].includes(request.method)) return json({ error: 'Not found.' }, 404)

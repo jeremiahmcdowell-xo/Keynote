@@ -24,6 +24,8 @@ export function Editor({ children }) {
   const [copy, setCopy] = useState({})
   const [revision, setRevision] = useState('')
   const [unlocked, setUnlocked] = useState(false)
+  const [configured, setConfigured] = useState(null)
+  const [confirmPin, setConfirmPin] = useState('')
   const [pin, setPin] = useState('')
   const [status, setStatus] = useState('')
   const [busy, setBusy] = useState(false)
@@ -35,7 +37,7 @@ export function Editor({ children }) {
     if (!editorRoute && !publicContentUrl && !import.meta.env.VITE_KEYNOTE_SERVER) return
     request('content').then(r => { setCopy(r.copy); setRevision(r.revision) })
       .catch(e => { if (editorRoute) setStatus(e.message) })
-    if (editorRoute) request('session').then(r => setUnlocked(r.unlocked)).catch(() => {})
+    if (editorRoute) request('session').then(r => { setUnlocked(r.unlocked); setConfigured(r.configured ?? true) }).catch(e => setStatus(e.message))
   }, [])
   useEffect(() => { if (editing) input.current?.focus() }, [editing])
   function close() {
@@ -65,13 +67,18 @@ export function Editor({ children }) {
         <button type="button" disabled={busy} onClick={() => perform(async () => {
           await request('session', 'DELETE'); setUnlocked(false); close()
         })}>Lock editor</button>
-      </> : <form onSubmit={e => { e.preventDefault(); perform(async () => {
+      </> : configured === null ? <span>Checking editor access…</span> : <form onSubmit={e => { e.preventDefault(); perform(async () => {
+        if (!configured) {
+          if (pin !== confirmPin) throw Error('The PINs do not match.')
+          await request('session', 'POST', { pin, setup: true }); setConfigured(true); setConfirmPin('')
+        }
         await request('session', 'POST', { pin }); setPin(''); setUnlocked(true)
         const r = await request('content'); setCopy(r.copy); setRevision(r.revision)
       }); }}>
-        <label htmlFor="ke-pin">Editor PIN</label>
-        <input id="ke-pin" type="password" inputMode="numeric" autoComplete="current-password" value={pin} onChange={e => setPin(e.target.value)} required maxLength={32} />
-        <button disabled={busy}>Unlock</button>
+        <label htmlFor="ke-pin">{configured ? 'Editor PIN' : 'Choose your four-digit PIN'}</label>
+        <input id="ke-pin" type="password" inputMode="numeric" autoComplete="current-password" value={pin} onChange={e => setPin(e.target.value)} required pattern="[0-9]{4}" maxLength={4} />
+        {!configured && <><label htmlFor="ke-pin-confirm">Confirm PIN</label><input id="ke-pin-confirm" type="password" inputMode="numeric" autoComplete="new-password" value={confirmPin} onChange={e => setConfirmPin(e.target.value)} required pattern="[0-9]{4}" maxLength={4} /></>}
+        <button disabled={busy}>{configured ? 'Unlock' : 'Set PIN'}</button>
       </form>}
       {!editing && <span role="status">{status}</span>}
     </aside>}

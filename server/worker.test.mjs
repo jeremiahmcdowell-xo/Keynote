@@ -11,14 +11,14 @@ const store = {
   list: ({prefix}) => new Map([...items].filter(([key])=>key.startsWith(prefix))),
   transaction: task => task(store),
 }
-const pin = String(randomInt(1000000000000, 9999999999999))
-const salt = randomBytes(16)
-const state = new KeynoteState({storage:store}, { KEYNOTE_PIN_HASH: salt.toString('hex') + ':' + scryptSync(pin,salt,64).toString('hex') })
+const pin = String(randomInt(1000, 9999))
+const owner = {access:{getIdentity:async()=>({email:'og.liveworld@gmail.com'})}}
+const state = new KeynoteState({storage:store}, {})
 const env = { STATE: { idFromName: () => 'test', get: () => state } }
 const origin = 'https://editor.example.test'
 const site = 'https://jeremiahmcdowell-xo.github.io'
 async function send(path, method='GET', data, headers={}) {
-  return worker.fetch(new Request(origin+path,{method,headers:{Origin:origin,...(data&&{'Content-Type':'application/json'}),...headers},body:data&&JSON.stringify(data)}),env)
+  return worker.fetch(new Request(origin+path,{method,headers:{Origin:origin,...(data&&{'Content-Type':'application/json'}),...headers},body:data&&JSON.stringify(data)}),env,owner)
 }
 const api = '/Keynote/api/'
 assert.equal((await send('/edit')).status,302)
@@ -31,7 +31,10 @@ assert.equal(get.headers.get('access-control-allow-origin'),site)
 const {revision}=await get.json()
 const edit={ key:'about.paragraph1', value:'Test only', revision }
 assert.equal((await send(api+'content','PATCH',edit)).status,401)
-assert.equal((await send(api+'session','POST',{pin:'00000000000000'})).status,401)
+assert.equal((await worker.fetch(new Request(origin+api+'session'),env,{})).status,403)
+assert.equal((await send(api+'session','POST',{pin,setup:true})).status,200)
+assert.equal((await send(api+'session','POST',{pin,setup:true})).status,409)
+assert.equal((await send(api+'session','POST',{pin:'0000'})).status,401)
 const login=await send(api+'session','POST',{pin})
 assert.equal(login.status,200)
 assert.match(login.headers.get('set-cookie'),/HttpOnly; Secure; SameSite=Strict/)
