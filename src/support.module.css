@@ -27,6 +27,8 @@
 .progressNote { margin-top: 9px; }
 .pay h2 { display: flex; gap: 8px; align-items: center; margin-bottom: 14px; }
 .pay h2 svg { color: var(--tag-text); width: 17px; }
+.cashOption { margin-top: 20px; padding-top: 18px; border-top: 1px solid var(--glass-border); }
+.cashOption h3 { margin: 0 0 10px; font-size: 1rem; }
 .payment { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 12px; align-items: start; }
 .pay p { font-size: .86rem; }
 .qr { display: block; line-height: 0; border-radius: 11px; overflow: hidden; background: white; }
@@ -51,3 +53,4 @@
 @media (max-width: 800px) { .campaign { grid-template-columns: 1fr; } }
 @media (max-width: 620px) { .grid { grid-template-columns: 1fr; } }
 @media (prefers-reduced-motion: reduce) { .fill, .fill::before, .fill::after { animation: none !important; transition: none !important; } :global(html) { scroll-behavior: auto; } }
+.cashNote { margin: 0 0 12px; }

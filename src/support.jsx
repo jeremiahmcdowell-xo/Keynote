@@ -105,17 +105,22 @@ function Support() {
           <Goal goal={goal} />
           <article className={styles.pay} aria-labelledby="pay-title">
             <h2 id="pay-title"><FaHeart aria-hidden="true" /> Chip in</h2>
-            {goal.cashAppEnabled ? <div className={styles.payment}>
-              <a href={cashApp} className={styles.qr} aria-label="Open Cash App for $ogkpnworld"><img src={cashQr} width="112" height="112" alt="" /></a>
-              <div>
-                <p>Scan or open Cash App. Check the recipient before you send.</p>
-                <a href={cashApp} className={styles.cta}>Open Cash App <FaArrowRight aria-hidden="true" size={12} /></a>
-                <button type="button" className={styles.quiet} onClick={() => copy('$ogkpnworld', 'Cash App name copied.')}><FaRegCopy aria-hidden="true" /> $ogkpnworld</button>
-              </div>
-            </div> : goal.fundrazrReviewPending ? <div>
-              <p>FundRazr is reviewing the campaign. Contributions are not open yet, but you can read the story or share this page.</p>
+            <div>
+              <p>{goal.fundrazrReviewPending ? 'FundRazr is reviewing the campaign. You can read the story or share it while you wait.' : 'Read the campaign story and see how to contribute on FundRazr.'}</p>
               <a href={fundrazr} className={styles.cta}>View the FundRazr campaign <FaArrowRight aria-hidden="true" size={12} /></a>
-            </div> : <p>Payment options are not open yet. You can still help by sharing the launch or trying LunchVoice.</p>}
+            </div>
+            {goal.cashAppEnabled && <section className={styles.cashOption} aria-labelledby="cash-app-title">
+              <h3 id="cash-app-title">Personal gifts via Cash App</h3>
+              <p className={styles.cashNote}>Gifts go directly to me and do not count toward the LunchVoice fundraiser.</p>
+              <div className={styles.payment}>
+                <a href={cashApp} className={styles.qr} aria-label="Open Cash App for $ogkpnworld"><img src={cashQr} width="112" height="112" alt="Cash App QR code" /></a>
+                <div>
+                  <p>Scan with your phone or open Cash App. Check the recipient before sending.</p>
+                  <a href={cashApp} className={styles.cta}>Open Cash App <FaArrowRight aria-hidden="true" size={12} /></a>
+                  <button type="button" className={styles.quiet} onClick={() => copy('$ogkpnworld', 'Cash App name copied.')}><FaRegCopy aria-hidden="true" /> $ogkpnworld</button>
+                </div>
+              </div>
+            </section>}
           </article>
         </section>
         <section className={styles.projects} aria-labelledby="projects-title">
