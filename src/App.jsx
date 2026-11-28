@@ -1,5 +1,5 @@
 import { Editor } from './Editor'
-import { useState, useEffect } from 'react'
+import useTheme from './useTheme'
 import CursorGlow from './components/CursorGlow'
 import Navbar from './components/Navbar'
 import Home from './components/Home'
@@ -12,18 +12,7 @@ import Contact from './components/Contact'
 import Footer from './components/Footer'
 
 export default function App() {
-  const [theme, setTheme] = useState(() => {
-    const saved = localStorage.getItem('theme')
-    if (saved) return saved
-    return window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'
-  })
-
-  useEffect(() => {
-    document.documentElement.setAttribute('data-theme', theme)
-    localStorage.setItem('theme', theme)
-  }, [theme])
-
-  const toggleTheme = () => setTheme(t => t === 'dark' ? 'light' : 'dark')
+  const { theme, toggleTheme } = useTheme()
 
   return (
     <Editor>

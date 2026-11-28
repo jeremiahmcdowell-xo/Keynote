@@ -11,9 +11,15 @@ const links = [
   { label: 'Projects', id: 'projects' },
   { label: 'Services', id: 'services' },
   { label: 'Contact', id: 'contact' },
+  { label: 'Support', id: 'support', page: true },
 ]
 
-export default function Navbar({ theme, toggleTheme }) {
+export default function Navbar({ theme, toggleTheme, supportPage = false }) {
+  const base = import.meta.env.VITE_KEYNOTE_SERVER
+    ? 'https://jeremiahmcdowell-xo.github.io/Keynote/'
+    : import.meta.env.BASE_URL
+  const hrefFor = link => link.page ? base + 'support/' : (supportPage ? base : '') + '#' + link.id
+  const isActive = id => supportPage ? id === 'support' : active === id
   const [scrolled, setScrolled] = useState(false)
   const [menuOpen, setMenuOpen] = useState(false)
   const [active, setActive] = useState('home')
@@ -50,9 +56,9 @@ export default function Navbar({ theme, toggleTheme }) {
     >
       <nav className={`${styles.nav} ${scrolled ? styles.scrolled : ''}`}>
         <a
-          href="#home"
+          href={hrefFor({ id: 'home' })}
           className={styles.logo}
-          onClick={e => scrollTo(e, 'home')}
+          onClick={supportPage ? undefined : e => scrollTo(e, 'home')}
         >
           <span className={styles.at}>@</span>jeremiahmcdowell
         </a>
@@ -61,9 +67,10 @@ export default function Navbar({ theme, toggleTheme }) {
           {links.map(link => (
             <a
               key={link.id}
-              href={`#${link.id}`}
-              className={`${styles.link} ${active === link.id ? styles.linkActive : ''}`}
-              onClick={e => scrollTo(e, link.id)}
+              href={hrefFor(link)}
+              aria-current={supportPage && link.page ? 'page' : undefined}
+              className={`${styles.link} ${isActive(link.id) ? styles.linkActive : ''}`}
+              onClick={link.page || supportPage ? undefined : e => scrollTo(e, link.id)}
             >
               {link.label}
             </a>
@@ -112,9 +119,10 @@ export default function Navbar({ theme, toggleTheme }) {
             {links.map((link, i) => (
               <motion.a
                 key={link.id}
-                href={`#${link.id}`}
-                className={`${styles.mobileLink} ${active === link.id ? styles.mobileLinkActive : ''}`}
-                onClick={e => scrollTo(e, link.id)}
+                href={hrefFor(link)}
+                aria-current={supportPage && link.page ? 'page' : undefined}
+                className={`${styles.mobileLink} ${isActive(link.id) ? styles.mobileLinkActive : ''}`}
+                onClick={link.page || supportPage ? undefined : e => scrollTo(e, link.id)}
                 initial={{ opacity: 0, x: -10 }}
                 animate={{ opacity: 1, x: 0 }}
                 transition={{ delay: i * 0.05 }}

@@ -1,0 +1,91 @@
+.main {
+  position: relative;
+  z-index: 1;
+  max-width: 1060px;
+  min-height: 80vh;
+  margin: 0 auto;
+  padding: clamp(104px, 12vw, 148px) clamp(18px, 5vw, 40px) 64px;
+}
+
+.hero {
+  padding: clamp(24px, 6vw, 64px);
+  border: 1px solid var(--glass-border);
+  border-radius: 28px;
+  background: radial-gradient(ellipse at top right, var(--accent-soft), transparent 65%), var(--glass-bg);
+  box-shadow: var(--glass-shadow), var(--inset-highlight);
+}
+
+.eyebrow {
+  color: var(--tag-text);
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+}
+
+.hero h1 {
+  margin: 12px 0 14px;
+  font-size: clamp(2.5rem, 8.1vw, 5.25rem);
+  line-height: 0.99;
+  letter-spacing: -0.055em;
+}
+
+.hero p:not(.eyebrow), .projects > p {
+  max-width: 58ch;
+  color: var(--text-secondary);
+  line-height: 1.65;
+}
+
+.cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 44px;
+  margin-top: 22px;
+  padding: 10px 15px;
+  border: 1px solid var(--glass-border);
+  border-radius: 12px;
+  background: var(--accent-soft);
+  color: var(--tag-text);
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.projects {
+  margin-top: 42px;
+  scroll-margin-top: 94px;
+}
+
+.projects h2 { margin-bottom: 10px; letter-spacing: -0.035em; }
+.projects > p a, .note a { color: var(--tag-text); text-underline-offset: 0.2em; }
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+  list-style: none;
+  margin-top: 20px;
+}
+.card {
+  display: block;
+  height: 100%;
+  padding: 18px;
+  border: 1px solid var(--glass-border);
+  border-radius: 16px;
+  background: var(--glass-bg);
+  color: var(--text-primary);
+  text-decoration: none;
+}
+.card:hover, .card:focus-visible, .cta:hover { background: var(--glass-bg-hover); }
+.card h3 { display: flex; justify-content: space-between; align-items: center; gap: 12px; }
+.card h3 svg { color: var(--tag-text); }
+.card p { margin-top: 8px; color: var(--text-secondary); font-size: 0.875rem; line-height: 1.55; }
+.note { margin-top: 28px; color: var(--text-secondary); font-size: 0.875rem; }
+.main a:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+
+@media (max-width: 660px) {
+  .grid { grid-template-columns: 1fr; }
+}
+@media (prefers-reduced-motion: reduce) {
+  :global(html) { scroll-behavior: auto; }
+}
