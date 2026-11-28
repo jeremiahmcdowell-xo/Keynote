@@ -61,4 +61,3 @@ assert.equal((await send(api+'session','GET',undefined,{cookie:device2})).status
 map.get('approvedDevice').expiry=Date.now()-1000
 assert.equal((await send(api+'session','GET',undefined,{cookie:device2})).status,403)
 console.log('PASS: approval gates, signed-out PIN, browser replacement and expiration, public read only, PIN failure limits, and save authorization.')
-
