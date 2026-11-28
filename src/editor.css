@@ -1,0 +1,12 @@
+.ke-toolbar { position: fixed; z-index: 150; bottom: 12px; left: 50%; transform: translateX(-50%); width: max-content; max-width: calc(100% - 24px); display: flex; flex-wrap: wrap; align-items: center; gap: 10px; padding: 12px; background: var(--nav-bg); color: var(--text-primary); border: 1px solid var(--glass-border); border-radius: 14px; box-shadow: var(--glass-shadow); backdrop-filter: blur(24px); font-size: 14px; }
+.ke-toolbar form, .ke-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+.ke-toolbar input { width: 125px; }
+.ke-toolbar button, .ke-toolbar input, .ke-actions button, .ke-overlay textarea { min-height: 36px; padding: 6px 9px; color: var(--text-primary); background: var(--glass-bg); border: 1px solid var(--glass-border); border-radius: 8px; font: inherit; }
+.ke-toolbar a { color: var(--accent); }
+.ke-pencil { display: inline-flex; vertical-align: middle; align-items: center; justify-content: center; color: var(--text-primary); background: var(--nav-bg); border: 1px solid var(--glass-border); border-radius: 10px; cursor: pointer; width: 44px; height: 44px; margin-left: 5px; }
+@media (hover: hover) { .ke-pencil { opacity: 0; } :is(h1,h2,p,span):hover > .ke-pencil, .ke-pencil:focus-visible { opacity: 1; } }
+.ke-overlay { position: fixed; inset: 0; z-index: 200; background: #0008; display: grid; place-items: center; padding: 16px; }
+.ke-overlay dialog { position: static; width: min(100%, 520px); margin: 0; padding: 20px; border: 1px solid var(--glass-border); border-radius: 16px; color: var(--text-primary); background: var(--nav-bg); backdrop-filter: blur(24px); }
+.ke-overlay label { display: block; margin-bottom: 8px; font-weight: 700; }
+.ke-overlay textarea { width: 100%; resize: vertical; }
+.ke-actions { justify-content: flex-end; margin-top: 10px; }

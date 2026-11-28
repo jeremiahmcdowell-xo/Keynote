@@ -1,3 +1,4 @@
+import { Copy } from '../Editor'
 import { motion } from 'framer-motion'
 import { FaGlobe, FaLock, FaUsers, FaLightbulb } from 'react-icons/fa'
 import styles from './Vision.module.css'
@@ -46,13 +47,8 @@ export default function Vision() {
             viewport={{ once: true, margin: '-60px' }}
             transition={{ duration: 0.6, ease: [0.16, 1, 0.3, 1] }}
           >
-            <h2 className={styles.title}>
-              Open source for<br />the greater good.
-            </h2>
-            <p className={styles.subtitle}>
-              I believe the most meaningful software is free — free to use, free to inspect,
-              free to build on. This isn't idealism. It's just how I think good things get made.
-            </p>
+            <h2 className={styles.title}><Copy field="vision.title" label="Vision headline">{"Open source for\nthe greater good."}</Copy></h2>
+            <p className={styles.subtitle}><Copy field="vision.summary" label="Vision introduction">{"I believe the most meaningful software is free — free to use, free to inspect, free to build on. This isn't idealism. It's just how I think good things get made."}</Copy></p>
           </motion.div>
 
           <motion.div
@@ -62,13 +58,8 @@ export default function Vision() {
             viewport={{ once: true, margin: '-60px' }}
             transition={{ duration: 0.6, delay: 0.1, ease: [0.16, 1, 0.3, 1] }}
           >
-            <p>
-              "I'm 16. I can't vote, can't run a company, can't change policy.
-              But I can write code. And code, when it's open, can do a lot.
-              That's why everything I build is open source — because the leverage
-              of a single developer multiplies when anyone can use and improve the work."
-            </p>
-            <span className={styles.sig}>— Jeremiah</span>
+            <p><Copy field="vision.quote" label="Vision quote">{"\"I'm 16. I can't vote, can't run a company, can't change policy. But I can write code. And code, when it's open, can do a lot. That's why everything I build is open source — because the leverage of a single developer multiplies when anyone can use and improve the work.\""}</Copy></p>
+            <span className={styles.sig}><Copy field="vision.signature" label="quote attribution">{"— Jeremiah"}</Copy></span>
           </motion.div>
         </div>
 
