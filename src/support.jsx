@@ -10,6 +10,7 @@ import './index.css'
 import styles from './support.module.css'
 
 const fundrazr = 'https://fundrazr.com/02pN72'
+const fundrazrCheckout = 'https://fundrazr.com/campaigns/02pN72/pay'
 const cashApp = 'https://cash.app/$ogkpnworld'
 const base = import.meta.env.BASE_URL
 const canonical = 'https://jeremiahmcdowell-xo.github.io/Keynote/support/'
@@ -81,6 +82,7 @@ function Support() {
   const { theme, toggleTheme } = useTheme()
   const [notice, setNotice] = useState('')
   const goal = useGoal()
+  const canContribute = goal.fundrazrOpen === true && goal.fundrazrReviewPending === false
 
   async function copy(text, success) {
     try { await navigator.clipboard.writeText(text); setNotice(success) }
@@ -106,8 +108,8 @@ function Support() {
           <article className={styles.pay} aria-labelledby="pay-title">
             <h2 id="pay-title"><FaHeart aria-hidden="true" /> Chip in</h2>
             <div>
-              <p>{goal.fundrazrReviewPending ? 'The LunchVoice fundraiser isn’t accepting contributions yet. You can preview the campaign while it’s under review.' : 'Read the campaign story and see how to contribute on FundRazr.'}</p>
-              <a href={fundrazr} className={styles.cta}>View the FundRazr campaign <FaArrowRight aria-hidden="true" size={12} /></a>
+              <p>{goal.fundrazrReviewPending ? 'The LunchVoice fundraiser isn’t accepting contributions yet. You can preview the campaign while it’s under review.' : canContribute ? 'Contribute to the LunchVoice launch fund through FundRazr.' : 'Read the campaign story on FundRazr.'}</p>
+              <a href={canContribute ? fundrazrCheckout : fundrazr} className={styles.cta}>{canContribute ? 'Contribute on FundRazr' : 'View the FundRazr campaign'} <FaArrowRight aria-hidden="true" size={12} /></a>
             </div>
             {goal.cashAppEnabled && <section className={styles.cashOption} aria-labelledby="cash-app-title">
               <h3 id="cash-app-title">Personal gifts via Cash App</h3>

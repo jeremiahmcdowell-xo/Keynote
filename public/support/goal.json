@@ -2,8 +2,9 @@
   "title": "Launch LunchVoice",
   "purpose": "Help cover LunchVoice's startup costs: business formation and legal paperwork, plus the first bills for hosting, email delivery, and software tools.",
   "goalCents": 50000,
-  "raisedCents": null,
-  "updated": null,
+  "raisedCents": 0,
+  "updated": "2026-11-28",
   "cashAppEnabled": true,
-  "fundrazrReviewPending": true
+  "fundrazrReviewPending": false,
+  "fundrazrOpen": true
 }
