@@ -18,7 +18,7 @@ async function request(path, method = 'GET', data) {
   })
   if (!res.headers.get('content-type')?.includes('application/json')) throw Error('The editor needs its server to save changes.')
   const result = await res.json()
-  if (!res.ok) throw Object.assign(Error(result.error || 'Could not complete that action.'), { status: res.status })
+  if (!res.ok) throw Object.assign(Error(result.error || 'Could not complete that action.'), { status: res.status, approvalRequired: result.approvalRequired })
   return result
 }
 
@@ -27,6 +27,7 @@ export function Editor({ children }) {
   const [revision, setRevision] = useState('')
   const [unlocked, setUnlocked] = useState(false)
   const [configured, setConfigured] = useState(null)
+  const [approvalRequired, setApprovalRequired] = useState(false)
   const [localPin, setLocalPin] = useState(false)
   const [confirmPin, setConfirmPin] = useState('')
   const [pin, setPin] = useState('')
@@ -40,12 +41,12 @@ export function Editor({ children }) {
   function acceptContent(r) { setCopy(r.copy); setRevision(r.revision) }
   useEffect(() => {
     if (!editorRoute && !publicContentUrl && !import.meta.env.VITE_KEYNOTE_SERVER) return
-    request('content').then(acceptContent).catch(e => { if (editorRoute) setStatus(e.message) })
+    request('content').then(acceptContent).catch(e => { if (editorRoute && !e.approvalRequired) setStatus(e.message) })
     if (editorRoute) request('session').then(r => {
       setUnlocked(r.unlocked)
       setLocalPin(r.configured === undefined)
       setConfigured(r.configured ?? true)
-    }).catch(e => setStatus(e.message))
+    }).catch(e => { setApprovalRequired(Boolean(e.approvalRequired)); setStatus(e.message) })
   }, [])
   useEffect(() => {
     if (preview.current) preview.current.inert = !unlocked
@@ -62,7 +63,8 @@ export function Editor({ children }) {
     setBusy(true)
     setStatus('')
     try { await action() } catch (e) {
-      if (e.status === 401 && unlocked) { setUnlocked(false); close(false) }
+      if (e.status === 401 && unlocked || e.approvalRequired) { setUnlocked(false); close(false) }
+      if (e.approvalRequired) setApprovalRequired(true)
       setStatus(e.message === 'Failed to fetch' ? 'The editor server could not be reached.' : e.message)
     } finally { setBusy(false) }
   }
@@ -95,8 +97,8 @@ export function Editor({ children }) {
     </aside> : <aside className="ke-entry" aria-label="Keynote editor">
       <div className="ke-gate">
         <div className="ke-gate-icon"><FaLock size={16} aria-hidden="true" /></div>
-        <h2>{configured === false ? 'Set your editor PIN' : 'Unlock Keynote'}</h2>
-        {configured === null ? <p role="status">{status || 'Checking editor access.'}</p> : <form onSubmit={e => { e.preventDefault(); perform(async () => {
+        <h2>{approvalRequired ? 'Approve this browser' : configured === false ? 'Set your editor PIN' : 'Unlock Keynote'}</h2>
+        {approvalRequired ? <p>This is a one-time step. After approval, use just your PIN in this browser. <a className="ke-approve" href={base + 'approve'}>Approve browser</a></p> : configured === null ? <p role="status">{status || 'Checking editor access.'}</p> : <form onSubmit={e => { e.preventDefault(); perform(async () => {
           if (!configured) {
             if (pin !== confirmPin) throw Error('The PINs do not match.')
             await request('session', 'POST', { pin, setup: true }); setConfigured(true); setConfirmPin('')
