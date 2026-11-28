@@ -72,7 +72,7 @@ function Goal({ goal }) {
         <span className={styles.fill} style={{ width: pct + '%' }} />
         {[20, 50].map(marker => <i key={marker} style={{ left: marker + '%' }} aria-hidden="true" />)}
       </div>
-      <p className={styles.progressNote}>{reached ? 'Goal reached! Thank you for getting us here. ' : ''}{goal.fundrazrReviewPending ? 'Fundraising progress will appear after the campaign opens.' : 'I update the total after checking contributions.'}{updated && <> Last updated <time dateTime={updated}>{updated}</time>.</>}</p>
+      <p className={styles.progressNote}>{reached ? 'Goal reached! Thank you for getting us here. ' : ''}{goal.fundrazrReviewPending ? 'Progress will be updated here after the campaign opens.' : 'I update the total after checking contributions.'}{updated && <> Last updated <time dateTime={updated}>{updated}</time>.</>}</p>
     </article>
   )
 }
@@ -106,7 +106,7 @@ function Support() {
           <article className={styles.pay} aria-labelledby="pay-title">
             <h2 id="pay-title"><FaHeart aria-hidden="true" /> Chip in</h2>
             <div>
-              <p>{goal.fundrazrReviewPending ? 'FundRazr is reviewing the campaign. You can read the story or share it while you wait.' : 'Read the campaign story and see how to contribute on FundRazr.'}</p>
+              <p>{goal.fundrazrReviewPending ? 'The LunchVoice fundraiser isn’t accepting contributions yet. You can preview the campaign while it’s under review.' : 'Read the campaign story and see how to contribute on FundRazr.'}</p>
               <a href={fundrazr} className={styles.cta}>View the FundRazr campaign <FaArrowRight aria-hidden="true" size={12} /></a>
             </div>
             {goal.cashAppEnabled && <section className={styles.cashOption} aria-labelledby="cash-app-title">
@@ -139,7 +139,7 @@ function Support() {
         {notice && <p className={styles.notice} aria-hidden="true">{notice}</p>}
         <aside className={styles.note}>Looking to hire me? <a href={base + '#services'}>See my services</a>.</aside>
       </main>
-      <Footer />
+      <Footer verifiedLinksOnly />
     </>
   )
 }

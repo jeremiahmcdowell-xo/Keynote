@@ -54,3 +54,5 @@
 @media (max-width: 620px) { .grid { grid-template-columns: 1fr; } }
 @media (prefers-reduced-motion: reduce) { .fill, .fill::before, .fill::after { animation: none !important; transition: none !important; } :global(html) { scroll-behavior: auto; } }
 .cashNote { margin: 0 0 12px; }
+
+@media (max-width: 800px) { :global(body.support-page) { background-attachment: scroll; } }

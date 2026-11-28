@@ -7,7 +7,7 @@ const socials = [
   { icon: <FaLinkedin size={15} />, href: 'https://linkedin.com', label: 'LinkedIn' },
 ]
 
-export default function Footer() {
+export default function Footer({ verifiedLinksOnly = false }) {
   return (
     <footer className={styles.footer}>
       <div className={`section-inner ${styles.inner}`}>
@@ -18,7 +18,7 @@ export default function Footer() {
           </span>
         </div>
         <div className={styles.socials}>
-          {socials.map(s => (
+          {socials.filter(s => !verifiedLinksOnly || s.label === "GitHub").map(s => (
             <a key={s.label} href={s.href} target="_blank" rel="noreferrer" className={styles.socialBtn} aria-label={s.label}>
               {s.icon}
             </a>
