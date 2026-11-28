@@ -4,6 +4,6 @@
   "goalCents": 50000,
   "raisedCents": null,
   "updated": null,
-  "cashAppEnabled": false,
+  "cashAppEnabled": true,
   "fundrazrReviewPending": true
 }
