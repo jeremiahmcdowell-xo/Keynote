@@ -1,4 +1,4 @@
-import { FaGithub, FaTwitter, FaLinkedin, FaHeart } from 'react-icons/fa'
+import { FaGithub, FaTwitter, FaLinkedin } from 'react-icons/fa'
 import styles from './Footer.module.css'
 
 const socials = [
@@ -14,7 +14,7 @@ export default function Footer({ verifiedLinksOnly = false }) {
         <div className={styles.left}>
           <span className={styles.logo}><span className={styles.at}>@</span>jeremiahmcdowell</span>
           <span className={styles.copy}>
-            Built with <FaHeart size={10} className={styles.heart} /> — {new Date().getFullYear()}
+            © {new Date().getFullYear()} Jeremiah J. McDowell. All rights reserved.
           </span>
         </div>
         <div className={styles.socials}>
