@@ -14,7 +14,7 @@ const websites = [
   {
     name: 'AfterCard',
     url: 'https://aftercard.kpnsolute.com/',
-    description: 'Design typography-driven cards, avatars, and banners, and explore designs from other creators.',
+    description: 'An art community for learning typography, creating original designs, and discovering work from other creators.',
   },
   {
     name: 'ePaperclip',
