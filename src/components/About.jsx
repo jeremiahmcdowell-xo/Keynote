@@ -2,6 +2,8 @@ import { Copy } from '../Editor'
 import { motion } from 'framer-motion'
 import { FaCode, FaPalette, FaRocket, FaHeart } from 'react-icons/fa'
 import styles from './About.module.css'
+import portrait from '../assets/jeremiah-portrait.jpg'
+import { FaBriefcase, FaArrowRight } from 'react-icons/fa'
 
 const traits = [
   { icon: <FaCode size={15} />, label: 'Developer', desc: 'Full-stack with React, Node.js and TypeScript' },
@@ -24,6 +26,10 @@ export default function About() {
           About Me
         </motion.div>
 
+        <div className={styles.mobileBio}>
+          <img src={portrait} alt="Portrait of Jeremiah McDowell" width="72" height="72" loading="lazy" decoding="async" />
+          <div><strong>Jeremiah McDowell</strong><span>Developer &amp; designer</span></div>
+        </div>
         <div className={styles.grid}>
           <motion.div
             className={styles.left}
@@ -84,7 +90,10 @@ export default function About() {
         <aside className={styles.mobileSupport} id="why-support" aria-labelledby="why-support-title">
           <h3 id="why-support-title">Why support my work?</h3>
           <p>Support gives me more time to build and test these tools, and to make them better for the people who use them.</p>
-          <a href={import.meta.env.BASE_URL + 'support/'}>Support my work</a>
+          <div className={styles.bioActions}>
+            <a href={import.meta.env.BASE_URL + 'support/'}><FaHeart size={13} aria-hidden="true" /> Support my work</a>
+            <a href={import.meta.env.BASE_URL + 'services/'}><FaBriefcase size={13} aria-hidden="true" /> Services <FaArrowRight size={11} aria-hidden="true" /></a>
+          </div>
         </aside>
       </div>
     </section>

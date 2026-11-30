@@ -1,9 +1,12 @@
 import { Copy } from '../Editor'
 import { motion } from 'framer-motion'
-import { FaArrowRight } from 'react-icons/fa'
+import { FaArrowDown, FaArrowRight, FaCodeBranch, FaLayerGroup, FaServer } from 'react-icons/fa'
 import styles from './Home.module.css'
-import { papercliped, websites } from '../work'
+import { activeWork } from '../work'
 import portrait from '../assets/jeremiah-portrait.jpg'
+
+const projectIcons = { creative: FaLayerGroup, infra: FaServer, open: FaCodeBranch }
+const activityDate = new Intl.DateTimeFormat('en-US', { month: 'short', day: 'numeric', year: 'numeric', timeZone: 'UTC' })
 
 export default function Home() {
   const scrollTo = (id) => document.getElementById(id)?.scrollIntoView({ behavior: 'smooth' })
@@ -54,17 +57,30 @@ export default function Home() {
             </a>
           </motion.div>
           <section className={styles.featured} aria-labelledby="featured-work">
-            <h2 id="featured-work">What I’m building</h2>
-            <div className={styles.featuredGrid}>
-              {[{ ...papercliped, url: papercliped.html_url, category: 'Open source · GitHub' }, ...websites].map(project => (
-                <a key={project.name} href={project.url} className={styles.featuredCard}>
-                  <span className={styles.featuredCategory}>{project.category}</span>
-                  <strong>{project.name} <FaArrowRight size={11} aria-hidden="true" /></strong>
-                  <span>{project.description}</span>
-                </a>
-              ))}
+            <div className={styles.featuredHeader}>
+              <h2 id="featured-work">Active projects</h2>
+              <span>Latest first</span>
             </div>
-            <a href="#about" className={styles.aboutLink}>More about me <span aria-hidden="true">↓</span></a>
+            <ol className={styles.featuredGrid}>
+              {activeWork.map(project => {
+                const Icon = projectIcons[project.style]
+                return (
+                  <li key={project.name}>
+                    <a href={project.url} className={styles.featuredCard} data-project-tone={project.style}>
+                      <span className={styles.projectIcon}><Icon size={18} aria-hidden="true" /></span>
+                      <span className={styles.projectDetail}>
+                        <time dateTime={project.activityDate}>{activityDate.format(new Date(project.activityDate))}</time>
+                        <strong>{project.name}</strong>
+                        <span className={styles.featuredCategory}>{project.category}</span>
+                        <span className={styles.cardDescription}>{project.description}</span>
+                      </span>
+                      <span className={styles.projectGo}><FaArrowRight size={12} aria-hidden="true" /></span>
+                    </a>
+                  </li>
+                )
+              })}
+            </ol>
+            <a href="#about" className={styles.aboutLink}>Meet the builder <FaArrowDown size={12} aria-hidden="true" /></a>
           </section>
         </motion.div>
 

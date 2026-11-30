@@ -14,12 +14,14 @@ const links = [
   { label: 'Support', id: 'support', page: true },
 ]
 
-export default function Navbar({ theme, toggleTheme, supportPage = false }) {
+export default function Navbar({ theme, toggleTheme, supportPage = false, servicesPage = false }) {
   const base = import.meta.env.VITE_KEYNOTE_SERVER
     ? 'https://jeremiahmcdowell-xo.github.io/Keynote/'
     : import.meta.env.BASE_URL
-  const hrefFor = link => link.page ? base + 'support/' : (supportPage ? base : '') + '#' + link.id
-  const isActive = id => supportPage ? id === 'support' : active === id
+  const standalone = supportPage || servicesPage
+  const hrefFor = link => link.page ? base + 'support/' : (standalone ? base : '') + '#' + link.id
+  const mobileHref = link => link.id === 'services' ? base + 'services/' : link.page && !standalone ? '#why-support' : hrefFor(link)
+  const isActive = id => supportPage ? id === 'support' : servicesPage ? id === 'services' : active === id
   const [scrolled, setScrolled] = useState(false)
   const [menuOpen, setMenuOpen] = useState(false)
   const [active, setActive] = useState('home')
@@ -58,7 +60,7 @@ export default function Navbar({ theme, toggleTheme, supportPage = false }) {
         <a
           href={hrefFor({ id: 'home' })}
           className={styles.logo}
-          onClick={supportPage ? undefined : e => scrollTo(e, 'home')}
+          onClick={standalone ? undefined : e => scrollTo(e, 'home')}
         >
           <span className={styles.at}>@</span>jeremiahmcdowell
         </a>
@@ -70,7 +72,7 @@ export default function Navbar({ theme, toggleTheme, supportPage = false }) {
               href={hrefFor(link)}
               aria-current={supportPage && link.page ? 'page' : undefined}
               className={`${styles.link} ${isActive(link.id) ? styles.linkActive : ''}`}
-              onClick={link.page || supportPage ? undefined : e => scrollTo(e, link.id)}
+              onClick={link.page || standalone ? undefined : e => scrollTo(e, link.id)}
             >
               {link.label}
             </a>
@@ -119,10 +121,10 @@ export default function Navbar({ theme, toggleTheme, supportPage = false }) {
             {links.map((link, i) => (
               <motion.a
                 key={link.id}
-                href={link.page && !supportPage ? "#why-support" : hrefFor(link)}
+                href={mobileHref(link)}
                 aria-current={supportPage && link.page ? 'page' : undefined}
                 className={`${styles.mobileLink} ${isActive(link.id) ? styles.mobileLinkActive : ''}`}
-                onClick={supportPage ? undefined : e => scrollTo(e, link.page ? "why-support" : link.id)}
+                onClick={standalone || link.id === "services" ? undefined : e => scrollTo(e, link.page ? "why-support" : link.id)}
                 initial={{ opacity: 0, x: -10 }}
                 animate={{ opacity: 1, x: 0 }}
                 transition={{ delay: i * 0.05 }}

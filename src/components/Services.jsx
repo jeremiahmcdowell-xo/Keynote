@@ -9,12 +9,12 @@ const services = [
   ['Tech Consulting & Troubleshooting', 'Get a second opinion on your setup or help untangling a specific problem.'],
 ]
 
-export default function Services() {
+export default function Services({ standalone = false }) {
   return (
-    <section className={styles.section} id="services" aria-labelledby="services-title">
+    <section className={standalone ? `${styles.section} ${styles.standalone}` : styles.section} id="services" aria-labelledby="services-title">
       <div className="section-inner">
         <p className={styles.kicker}>Services</p>
-        <h2 id="services-title" className={styles.title}>How I can help</h2>
+        {standalone ? <h1 id="services-title" className={styles.title}>How I can help</h1> : <h2 id="services-title" className={styles.title}>How I can help</h2>}
         <p className={styles.intro}>Tell me what you’re trying to make easier. I’ll follow up about what I can build, how long it could take, and what it would cost.</p>
         <ul className={styles.grid}>
           {services.map(([title, description]) => (
@@ -24,10 +24,10 @@ export default function Services() {
             </li>
           ))}
         </ul>
-        <a className={styles.cta} href="#contact">
+        <a className={styles.cta} href={standalone ? import.meta.env.BASE_URL + "#contact" : "#contact"}>
           Request a Quote <FaArrowRight size={13} aria-hidden="true" />
         </a>
-        <p className={styles.note}>Use the contact form below. No account required.</p>
+        <p className={styles.note}>{standalone ? "Opens the contact form on my homepage." : "Use the contact form below. No account required."}</p>
       </div>
     </section>
   )
