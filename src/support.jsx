@@ -17,7 +17,6 @@ const canonical = 'https://jeremiahmcdowell-xo.github.io/Keynote/support/'
 const usd = new Intl.NumberFormat('en-US', { style: 'currency', currency: 'USD', maximumFractionDigits: 2 })
 const amount = cents => usd.format(cents / 100).replace(/\.00$/, '')
 const projects = [
-  { name: 'LunchVoice', purpose: 'Surveys and feedback tools for communities.', link: 'https://lunchvoice.com/' },
   { name: 'AfterCard', purpose: 'An art community for learning typography, creating original designs, and discovering work from other creators.', link: 'https://aftercard.kpnsolute.com/' },
   { name: 'ePaperclip', purpose: 'Tools for running your own AI workers and managing the machines behind them.', link: 'https://papercliped.co/epaperclip' },
 ]

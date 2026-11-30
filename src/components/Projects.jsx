@@ -2,26 +2,13 @@ import { useEffect, useState } from 'react'
 import { motion, AnimatePresence } from 'framer-motion'
 import { FaGithub, FaExternalLinkAlt, FaDiscord, FaStar, FaCodeBranch, FaCircle } from 'react-icons/fa'
 import styles from './Projects.module.css'
+import { papercliped, websites } from '../work'
 
 const GITHUB_USER = 'KpnWorld'
 
-const websites = [
-  {
-    name: 'LunchVoice',
-    url: 'https://lunchvoice.com/',
-    description: 'Create surveys, share them with your community, and see what people think.',
-  },
-  {
-    name: 'AfterCard',
-    url: 'https://aftercard.kpnsolute.com/',
-    description: 'An art community for learning typography, creating original designs, and discovering work from other creators.',
-  },
-  {
-    name: 'ePaperclip',
-    url: 'https://papercliped.co/epaperclip',
-    description: 'A self-hosted control center for Proxmox machines, storage, and AI workers.',
-  },
-]
+// Keep pre-launch projects out of the refreshed public list.
+const isUnlisted = repo =>
+  /lunch[ ._-]*voice/i.test([repo.name, repo.description, repo.homepage].join(' '))
 
 const langColor = {
   Python: '#3572A5',
@@ -32,7 +19,7 @@ const langColor = {
   Shell: '#89e051',
 }
 
-function RepoCard({ repo, index }) {
+function RepoCard({ repo }) {
   return (
     <motion.a
       href={repo.html_url}
@@ -84,9 +71,7 @@ function RepoCard({ repo, index }) {
             <FaCodeBranch size={11} /> {repo.forks_count}
           </span>
         )}
-        <span className={styles.updated}>
-          {timeAgo(repo.updated_at)}
-        </span>
+        {repo.pushed_at && <span className={styles.updated}>{timeAgo(repo.pushed_at)}</span>}
       </div>
     </motion.a>
   )
@@ -114,17 +99,22 @@ function timeAgo(dateStr) {
 }
 
 export default function Projects() {
+  const afterCard = websites.find(site => site.name === 'AfterCard')
   const [repos, setRepos] = useState([])
   const [loading, setLoading] = useState(true)
   const [error, setError] = useState(false)
 
   useEffect(() => {
-    fetch(`https://api.github.com/users/${GITHUB_USER}/repos?sort=updated&per_page=30&type=public`)
-      .then(r => r.json())
+    fetch(`https://api.github.com/users/${GITHUB_USER}/repos?sort=pushed&per_page=30&type=public`)
+      .then(r => {
+        if (!r.ok) throw new Error('GitHub unavailable')
+        return r.json()
+      })
       .then(data => {
         const filtered = data
-          .filter(r => !r.fork && !r.archived)
-          .slice(0, 9)
+          .filter(r => !r.fork && !r.archived && !isUnlisted(r)
+            && r.full_name?.toLowerCase() !== papercliped.full_name.toLowerCase())
+          .slice(0, 8)
         setRepos(filtered)
         setLoading(false)
       })
@@ -156,7 +146,7 @@ export default function Projects() {
           >
             <h2 className={styles.title}>Recent work</h2>
             <p className={styles.subtitle}>
-              Code I share in public. Below the repos are a few products you can try.
+              Public code I’m working on, plus websites you can try.
             </p>
           </motion.div>
 
@@ -174,25 +164,30 @@ export default function Projects() {
           </motion.a>
         </div>
 
-        {error ? (
+        <motion.div
+          className={styles.grid}
+          initial="hidden"
+          animate="show"
+          variants={{ hidden: {}, show: { transition: { staggerChildren: 0.05 } } }}
+        >
+          <RepoCard repo={papercliped} />
+          <a href={afterCard.url} target="_blank" rel="noopener noreferrer" className={styles.card}>
+            <div className={styles.cardTop}>
+              <div className={styles.repoName}>
+                <FaExternalLinkAlt size={12} className={styles.repoIcon} aria-hidden="true" />
+                {afterCard.name}
+              </div>
+            </div>
+            <p className={styles.cardDesc}>{afterCard.description}</p>
+            <div className={styles.cardMeta}><span className={styles.lang}>Live website</span></div>
+          </a>
+          {repos.map(repo => <RepoCard key={repo.id} repo={repo} />)}
+          {loading && Array.from({ length: 5 }, (_, i) => <SkeletonCard key={i} />)}
+        </motion.div>
+        {error && (
           <div className={styles.errorState}>
-            Couldn't load repos right now. <a href={`https://github.com/${GITHUB_USER}`} target="_blank" rel="noreferrer">View on GitHub →</a>
+            Couldn’t load more repos. <a href={`https://github.com/${GITHUB_USER}`} target="_blank" rel="noreferrer">View on GitHub →</a>
           </div>
-        ) : loading ? (
-          <div className={styles.grid}>
-            {Array.from({ length: 6 }).map((_, i) => <SkeletonCard key={i} />)}
-          </div>
-        ) : (
-          <motion.div
-            className={styles.grid}
-            initial="hidden"
-            animate="show"
-            variants={{ hidden: {}, show: { transition: { staggerChildren: 0.07 } } }}
-          >
-            {repos.map((repo, i) => (
-              <RepoCard key={repo.id} repo={repo} index={i} />
-            ))}
-          </motion.div>
         )}
 
         <section aria-labelledby="project-websites" style={{ marginBlock: '40px' }}>

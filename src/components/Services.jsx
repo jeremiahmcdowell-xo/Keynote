@@ -24,10 +24,10 @@ export default function Services() {
             </li>
           ))}
         </ul>
-        <a className={styles.cta} href="https://survey.lunchvoice.com/c/2c2b93e4fae4b25e3afa5c0902083795">
+        <a className={styles.cta} href="#contact">
           Request a Quote <FaArrowRight size={13} aria-hidden="true" />
         </a>
-        <p className={styles.note}>Opens a short LunchVoice form. No account required.</p>
+        <p className={styles.note}>Use the contact form below. No account required.</p>
       </div>
     </section>
   )

@@ -119,10 +119,10 @@ export default function Navbar({ theme, toggleTheme, supportPage = false }) {
             {links.map((link, i) => (
               <motion.a
                 key={link.id}
-                href={hrefFor(link)}
+                href={link.page && !supportPage ? "#why-support" : hrefFor(link)}
                 aria-current={supportPage && link.page ? 'page' : undefined}
                 className={`${styles.mobileLink} ${isActive(link.id) ? styles.mobileLinkActive : ''}`}
-                onClick={link.page || supportPage ? undefined : e => scrollTo(e, link.id)}
+                onClick={supportPage ? undefined : e => scrollTo(e, link.page ? "why-support" : link.id)}
                 initial={{ opacity: 0, x: -10 }}
                 animate={{ opacity: 1, x: 0 }}
                 transition={{ delay: i * 0.05 }}

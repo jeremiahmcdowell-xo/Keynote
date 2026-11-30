@@ -81,6 +81,11 @@ export default function About() {
             ))}
           </motion.div>
         </div>
+        <aside className={styles.mobileSupport} id="why-support" aria-labelledby="why-support-title">
+          <h3 id="why-support-title">Why support my work?</h3>
+          <p>Support gives me more time to build and test these tools, and to make them better for the people who use them.</p>
+          <a href={import.meta.env.BASE_URL + 'support/'}>Support my work</a>
+        </aside>
       </div>
     </section>
   )

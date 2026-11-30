@@ -146,3 +146,33 @@
     gap: 40px;
   }
 }
+
+
+.mobileSupport { display: none; }
+
+@media (max-width: 820px) {
+  .mobileSupport {
+    display: grid;
+    gap: 12px;
+    margin-top: 28px;
+    padding: 18px;
+    border: 1px solid var(--glass-border);
+    border-radius: 16px;
+    background: var(--glass-bg);
+    scroll-margin-top: 88px;
+  }
+  .mobileSupport h3 { color: var(--text-primary); font-size: 19px; }
+  .mobileSupport p { color: var(--text-secondary); font-size: 14px; line-height: 1.55; }
+  .mobileSupport a {
+    display: flex;
+    min-height: 44px;
+    align-items: center;
+    justify-content: center;
+    border-radius: 10px;
+    border: 1px solid var(--tag-text);
+    background: var(--tag-bg);
+    color: var(--tag-text);
+    font-weight: 700;
+    text-decoration: none;
+  }
+}

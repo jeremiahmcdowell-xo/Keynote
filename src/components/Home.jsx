@@ -2,6 +2,7 @@ import { Copy } from '../Editor'
 import { motion } from 'framer-motion'
 import { FaArrowRight } from 'react-icons/fa'
 import styles from './Home.module.css'
+import { papercliped, websites } from '../work'
 import portrait from '../assets/jeremiah-portrait.jpg'
 
 export default function Home() {
@@ -52,6 +53,19 @@ export default function Home() {
               Explore services
             </a>
           </motion.div>
+          <section className={styles.featured} aria-labelledby="featured-work">
+            <h2 id="featured-work">What I’m building</h2>
+            <div className={styles.featuredGrid}>
+              {[{ ...papercliped, url: papercliped.html_url, category: 'Open source · GitHub' }, ...websites].map(project => (
+                <a key={project.name} href={project.url} className={styles.featuredCard}>
+                  <span className={styles.featuredCategory}>{project.category}</span>
+                  <strong>{project.name} <FaArrowRight size={11} aria-hidden="true" /></strong>
+                  <span>{project.description}</span>
+                </a>
+              ))}
+            </div>
+            <a href="#about" className={styles.aboutLink}>More about me <span aria-hidden="true">↓</span></a>
+          </section>
         </motion.div>
 
         <motion.figure
