@@ -24,10 +24,10 @@ export default function Services({ standalone = false }) {
             </li>
           ))}
         </ul>
-        <a className={styles.cta} href={standalone ? import.meta.env.BASE_URL + "#contact" : "#contact"}>
+        <a className={styles.cta} href="https://survey.lunchvoice.com/c/2c2b93e4fae4b25e3afa5c0902083795">
           Request a Quote <FaArrowRight size={13} aria-hidden="true" />
         </a>
-        <p className={styles.note}>{standalone ? "Opens the contact form on my homepage." : "Use the contact form below. No account required."}</p>
+        <p className={styles.note}>Opens a short project quote form.</p>
       </div>
     </section>
   )

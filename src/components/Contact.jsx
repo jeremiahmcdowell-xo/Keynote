@@ -71,8 +71,7 @@ export default function Contact() {
           >
             <h2 className={styles.title}>Let's work<br />together.</h2>
             <p className={styles.subtitle}>
-              Got a project, idea, or just want to connect? Send me a message and I'll
-              get back to you.
+              Have a general question or feedback? Send me a message or reach out on social.
             </p>
             <div className={styles.socials}>
               {socialLinks.map(s => (
