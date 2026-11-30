@@ -1,13 +1,7 @@
-import { FaGithub, FaTwitter, FaLinkedin } from 'react-icons/fa'
 import styles from './Footer.module.css'
+import { socialLinks } from './socialLinks'
 
-const socials = [
-  { icon: <FaGithub size={15} />, href: 'https://github.com/KpnWorld', label: 'GitHub' },
-  { icon: <FaTwitter size={15} />, href: 'https://twitter.com', label: 'Twitter' },
-  { icon: <FaLinkedin size={15} />, href: 'https://linkedin.com', label: 'LinkedIn' },
-]
-
-export default function Footer({ verifiedLinksOnly = false }) {
+export default function Footer() {
   return (
     <footer className={styles.footer}>
       <div className={`section-inner ${styles.inner}`}>
@@ -18,7 +12,7 @@ export default function Footer({ verifiedLinksOnly = false }) {
           </span>
         </div>
         <div className={styles.socials}>
-          {socials.filter(s => !verifiedLinksOnly || s.label === "GitHub").map(s => (
+          {socialLinks.map(s => (
             <a key={s.label} href={s.href} target="_blank" rel="noreferrer" className={styles.socialBtn} aria-label={s.label}>
               {s.icon}
             </a>

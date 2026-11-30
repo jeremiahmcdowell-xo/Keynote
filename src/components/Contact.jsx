@@ -1,13 +1,8 @@
 import { useState, useRef } from 'react'
 import { motion, AnimatePresence } from 'framer-motion'
-import { FaPaperPlane, FaCheck, FaGithub, FaTwitter, FaLinkedin } from 'react-icons/fa'
+import { FaPaperPlane, FaCheck } from 'react-icons/fa'
 import styles from './Contact.module.css'
-
-const socials = [
-  { icon: <FaGithub size={15} />, href: 'https://github.com/KpnWorld', label: 'GitHub' },
-  { icon: <FaTwitter size={15} />, href: 'https://twitter.com', label: 'Twitter' },
-  { icon: <FaLinkedin size={15} />, href: 'https://linkedin.com', label: 'LinkedIn' },
-]
+import { socialLinks } from './socialLinks'
 
 export default function Contact() {
   const [fields, setFields] = useState({ name: '', email: '', message: '' })
@@ -80,7 +75,7 @@ export default function Contact() {
               get back to you.
             </p>
             <div className={styles.socials}>
-              {socials.map(s => (
+              {socialLinks.map(s => (
                 <a
                   key={s.label}
                   href={s.href}

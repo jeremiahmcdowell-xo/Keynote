@@ -11,7 +11,7 @@ function ServicesPage() {
     <>
       <Navbar theme={theme} toggleTheme={toggleTheme} servicesPage />
       <main style={{ position: 'relative', zIndex: 1 }}><Services standalone /></main>
-      <Footer verifiedLinksOnly />
+      <Footer />
     </>
   )
 }

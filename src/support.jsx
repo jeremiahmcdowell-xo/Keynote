@@ -140,7 +140,7 @@ function Support() {
         {notice && <p className={styles.notice} aria-hidden="true">{notice}</p>}
         <aside className={styles.note}>Looking to hire me? <a href={base + '#services'}>See my services</a>.</aside>
       </main>
-      <Footer verifiedLinksOnly />
+      <Footer />
     </>
   )
 }
